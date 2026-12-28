@@ -46,12 +46,16 @@ jobs:
           GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8"
         run: |
           set -o pipefail
+          CMD="gradle"
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
-            ./gradlew assembleDebug --no-daemon --console=plain | tee build.log
-          else
-            gradle assembleDebug --no-daemon --console=plain | tee build.log
+            CMD="./gradlew"
           fi
+          $CMD assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
+            echo "=== EXACT ERROR ==="
+            grep -E "FAILURE:|Caused by:|What went wrong:|Could not |Plugin .* not found|Namespace not specified|compileSdk" build.log | head -n 40
+            exit 1
+          }
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
