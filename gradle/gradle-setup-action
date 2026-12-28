@@ -1,0 +1,6 @@
+      - name: Setup Gradle Wrapper
+        uses: gradle/gradle-setup-action@v3
+        with:
+          gradle-version: '8.7'
+          wrapper-directory: android
+          
