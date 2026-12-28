@@ -24,7 +24,7 @@ jobs:
       - name: Setup Gradle CLI
         uses: gradle/actions/setup-gradle@v4
         with:
-          cache-cleanup: false
+          cache-cleanup: never
 
       - name: Apply App Icon
         run: |
