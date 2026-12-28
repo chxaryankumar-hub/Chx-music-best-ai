@@ -23,6 +23,8 @@ jobs:
 
       - name: Setup Gradle CLI
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-cleanup: false
 
       - name: Apply App Icon
         run: |
@@ -52,8 +54,10 @@ jobs:
             CMD="./gradlew"
           fi
           $CMD assembleDebug --no-daemon --console=plain > build.log 2>&1 || {
-            echo "=== EXACT ERROR ==="
-            grep -E "FAILURE:|Caused by:|What went wrong:|Could not |Plugin .* not found|Namespace not specified|compileSdk" build.log | head -n 40
+            echo "=== FAILURE LINES ==="
+            grep -n -E "FAILURE:|What went wrong:|Caused by:|Execution failed|Could not |Plugin .* not found|Namespace not specified|compileSdk|error:" build.log | head -n 35
+            echo "=== TAIL ==="
+            tail -n 25 build.log
             exit 1
           }
 
